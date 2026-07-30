@@ -1,0 +1,80 @@
+:root {
+  --default-btn-color: hsl(212, 100%, 47%);
+  --active-btn-color: #0055b1;
+  --hover-btn-color: #2480e2;
+  --focus-btn-color: #0071ec;
+  --disabled-btn-color: #8db9ec;
+  --secondary-btn-color: transparent;
+  --disabled-secondary-btn-color: rgb(232, 227, 227);
+}
+
+.button {
+  border: none;
+  border-radius: 6px;
+  text-align: center;
+  font-size: 14px;
+  cursor: pointer;
+  border: 2px solid var(--default-btn-color);
+
+  &:focus-visible {
+    outline: 1px solid var(--focus-btn-color);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+.primary {
+  color: white;
+  background-color: var(--default-btn-color);
+
+  &:hover {
+    background-color: var(--hover-btn-color);
+    border: 2px solid var(--hover-btn-color);
+  }
+
+  &:active {
+    background-color: var(--active-btn-color);
+    border: 2px solid var(--active-btn-color);
+  }
+
+  &:disabled {
+    background-color: var(--disabled-btn-color);
+    border: 2px solid var(--disabled-btn-color);
+  }
+}
+.secondary {
+  background-color: var(--secondary-btn-color);
+  color: var(--active-btn-color);
+
+  &:hover:not(:disabled) {
+    background-color: color-mix(
+      in srgb,
+      var(--default-btn-color) 10%,
+      transparent
+    );
+  }
+
+  &:active:not(:disabled) {
+    background-color: color-mix(
+      in srgb,
+      var(--active-btn-color) 20%,
+      transparent
+    );
+  }
+
+  &:disabled {
+    color: var(--disabled-secondary-btn-color);
+    border-color: var(--disabled-secondary-btn-color);
+  }
+}
+.md {
+  padding-inline: 16px;
+  height: 34px;
+}
+.lg {
+  padding-inline: 24px;
+  height: 38px;
+}
